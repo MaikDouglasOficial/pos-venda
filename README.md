@@ -1,59 +1,66 @@
-# Sistema de Pos-venda (WhatsApp)
+# Pós-Venda Fácil
 
-Sistema web simples para criar e enviar mensagens de pos-venda via WhatsApp, com validacao, edicao da mensagem, historico local e login com API.
+Aplicativo estático de pós-venda pelo WhatsApp para a **LOJAS NOSSO LAR PARAÍSO**. Funciona direto no navegador, sem servidor, e pode ser publicado no GitHub Pages.
 
-## Como executar
+Versão publicada: [https://maikdouglasoficial.github.io/pos-venda/](https://maikdouglasoficial.github.io/pos-venda/)
 
-1. Abra a pasta do projeto no VS Code.
-2. Instale as dependencias:
-   ```bash
-   npm install
-   ```
-3. Verifique o arquivo `.env` e troque o valor de `JWT_SECRET` por uma frase longa.
-4. Inicie o servidor:
-   ```bash
-   npm start
-   ```
-5. Acesse no navegador:
-   ```
-   http://localhost:3000/login.html
-   ```
+## Como usar no GitHub Pages
 
-## Deploy no Coolify
+1. No repositório, abra **Settings → Pages**.
+2. Em **Build and deployment**, escolha **Deploy from a branch**.
+3. Branch: `main` · pasta: `/ (root)`.
+4. Abra `https://maikdouglasoficial.github.io/pos-venda/`.
 
-1. Crie um Application apontando para este repositorio, branch `main`.
-2. Build Pack: **Dockerfile** (ou **Docker Compose** se quiser o volume automatico).
-3. Porta: `3000`.
-4. Variaveis:
-   - `JWT_SECRET` = frase longa e secreta
-   - `NODE_ENV` = `production`
-   - `PORT` = `3000`
-   - `DATA_DIR` = `/app/data`
-   - `DATABASE_URL` = URL interna do PostgreSQL do Coolify
-   - `DATABASE_SSL` = `false` (banco interno do Coolify)
-5. Persistent Storage do app (obrigatorio sem PostgreSQL):
-   - Add Volume Mount
-   - Destination Path: `/app/data`
-   Sem isso, cada deploy apaga usuarios e clientes.
-6. Healthcheck: caminho `/api/health`, porta `3000`.
-7. Deixe pre/post-deployment vazios e faca o deploy.
+Os arquivos usam caminhos relativos (`./styles.css`, `./script.js`, `./manifest.json`), então o app também abre em `http://localhost:8080/` se você servir a pasta localmente.
 
-Para usar banco no Coolify (Application atual):
-1. Em Databases, crie um PostgreSQL.
-2. Copie a **Internal URL**.
-3. Cole em `DATABASE_URL` no app.
-4. Redeploy o `pos-venda`.
+Os dados ficam no `localStorage` deste aparelho. Use **Ajustes → Exportar JSON** para guardar um backup.
 
-## Funcionalidades
+## Como testar localmente
 
-- Campo nome e telefone com mascara brasileira.
-- Mensagem pronta editavel antes do envio.
-- Botao para copiar mensagem.
-- Envio abre o WhatsApp com a mensagem preenchida.
-- Historico recente salvo no `localStorage`.
-- Login com API e token JWT.
+Na pasta do projeto:
 
-## Observacoes
+```bash
+python3 -m http.server 8080
+```
 
-- O envio abre o WhatsApp Web ou o app instalado.
-- O historico fica salvo no navegador usado.
+Depois acesse `http://localhost:8080/`.
+
+Para simular o subcaminho do GitHub Pages:
+
+```bash
+mkdir -p /tmp/pages-root
+ln -sfn "$(pwd)" /tmp/pages-root/pos-venda
+python3 -m http.server 8081 --directory /tmp/pages-root
+```
+
+Acesse `http://localhost:8081/pos-venda/`.
+
+## O que o app faz
+
+- Abre direto na tela **Para hoje**, sem login.
+- Fila do dia: vendas de ontem, crediário terminando, próximo contato vencido ou de hoje, e clientes com 1 ano ou mais.
+- Envio e cópia de mensagens com modelos editáveis (`{nome}` e `{produto}`).
+- Cadastro, edição e exclusão de clientes e de envios.
+- Status de acompanhamento: Enviado, Respondeu, Comprou de novo, Sem retorno.
+- Anotações e data de próximo contato.
+- Backup em JSON, importação e exportação CSV.
+- Datas no fuso do aparelho, máscara de WhatsApp e sugestão de produtos já usados.
+
+## Servidor opcional (Docker / Coolify)
+
+Os arquivos `server.js`, `Dockerfile` e `api/` continuam no repositório para quem ainda quiser subir o backend antigo. O GitHub Pages ignora esse servidor e entrega só os arquivos estáticos. O app atual **não chama** `/api/login`, `/api/register`, `/api/verify` nem `/api/history`.
+
+Se ainda usar o Node:
+
+```bash
+npm install
+npm start
+```
+
+A página inicial do servidor agora é `index.html`.
+
+## Observações
+
+- O envio abre o WhatsApp Web ou o aplicativo instalado.
+- O histórico fica no navegador usado. Trocar de celular ou limpar os dados apaga a carteira, a menos que exista um backup JSON.
+- No celular, use **Adicionar à tela inicial** para abrir como aplicativo.

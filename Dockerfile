@@ -19,4 +19,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=5 \
   CMD ["node", "healthcheck.js"]
 
-CMD ["node", "server.js"]
+CMD ["node", "app-server.js"]

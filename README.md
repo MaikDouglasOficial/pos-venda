@@ -48,7 +48,7 @@ Acesse `http://localhost:8081/pos-venda/`.
 
 ## Servidor opcional (Docker / Coolify)
 
-Os arquivos `app-server.js`, `Dockerfile` e `api/` continuam no repositório para quem ainda quiser subir o backend antigo. O GitHub Pages ignora esse servidor e entrega só os arquivos estáticos. O app atual **não chama** `/api/login`, `/api/register`, `/api/verify` nem `/api/history`.
+Os arquivos `server.js`, `Dockerfile` e `api/` continuam no repositório para quem ainda quiser subir o backend antigo. O GitHub Pages ignora esse servidor e entrega só os arquivos estáticos. O app atual **não chama** `/api/login`, `/api/register`, `/api/verify` nem `/api/history`.
 
 Se ainda usar o Node:
 

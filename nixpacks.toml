@@ -7,4 +7,4 @@ PORT = "3000"
 DATA_DIR = "/app/data"
 
 [start]
-cmd = "node app-server.js"
+cmd = "node server.js"

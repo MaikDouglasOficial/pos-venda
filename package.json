@@ -2,12 +2,12 @@
   "name": "pos-venda",
   "version": "1.0.0",
   "description": "Pós-Venda Fácil: app estático de pós-venda pelo WhatsApp",
-  "main": "app-server.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node app-server.js"
+    "start": "node server.js"
   },
   "engines": {
-    "node": "20"
+    "node": "22.x"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

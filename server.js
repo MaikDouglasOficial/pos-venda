@@ -4,7 +4,11 @@ const express = require("express");
 require("dotenv").config();
 
 const dataDir = process.env.DATA_DIR || path.join(__dirname, "data");
-fs.mkdirSync(dataDir, { recursive: true });
+try {
+  fs.mkdirSync(dataDir, { recursive: true });
+} catch (error) {
+  // GitHub Pages does not use this server. On read-only hosts, keep going.
+}
 
 const store = require("./lib/store");
 const {
@@ -38,7 +42,11 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on http://0.0.0.0:${PORT}`);
-  console.log(`Storage: ${store.storageMode()} (${dataDir})`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on http://0.0.0.0:${PORT}`);
+    console.log(`Storage: ${store.storageMode()} (${dataDir})`);
+  });
+}
+
+module.exports = app;

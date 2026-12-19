@@ -1,9 +1,24 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "",
-  "outputDirectory": ".",
-  "rewrites": [
-    { "source": "/login.html", "destination": "/index.html" }
+  "version": 2,
+  "builds": [
+    { "src": "api/*.js", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "login.html", "use": "@vercel/static" },
+    { "src": "404.html", "use": "@vercel/static" },
+    { "src": "styles.css", "use": "@vercel/static" },
+    { "src": "login.css", "use": "@vercel/static" },
+    { "src": "script.js", "use": "@vercel/static" },
+    { "src": "login.js", "use": "@vercel/static" },
+    { "src": "manifest.json", "use": "@vercel/static" },
+    { "src": "icons/icon.svg", "use": "@vercel/static" },
+    { "src": "icons/icon-192.png", "use": "@vercel/static" },
+    { "src": "icons/icon-512.png", "use": "@vercel/static" },
+    { "src": "icons/apple-touch-icon.png", "use": "@vercel/static" },
+    { "src": "icons/favicon-32.png", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/login.html", "dest": "/index.html" },
+    { "src": "/(.*)", "dest": "/$1" }
   ]
 }
